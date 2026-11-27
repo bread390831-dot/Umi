@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dsh.congmingge'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dsh.congmingge"
+        minSdk 23
+        targetSdk 34
+        versionCode 8
+        versionName "1.4"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 资源已是最终态，无需再做压缩优化
+    androidResources {
+        noCompress 'apk'
+    }
+}
+
+// 纯 WebView 壳，没有任何第三方依赖
+dependencies {
+}

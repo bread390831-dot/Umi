@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F3EEE3">
+<title>聪明格 · KenKen</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M15 9a4 4 0 010 6"/><path d="M17.5 6.5a8 8 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M16 10l4 4M20 10l-4 4"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M8.4 14.5a6 6 0 116.9 0c-.8.6-1.3 1.4-1.3 2.5H9.7c0-1.1-.5-1.9-1.3-2.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 10-1.8 4.7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H4.5v1.5A3.5 3.5 0 008 11M16 6h3.5v1.5A3.5 3.5 0 0116 11"/><path d="M12 13v4M8.5 20h7M9.5 17h5l1 3h-7l1-3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M4 15.5l7.8-7.8a2 2 0 012.8 0l3.7 3.7a2 2 0 010 2.8l-5.6 5.6H7.5L4 15.5z"/><path d="M9 10l5 5M13 20h7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <main class="screen home" id="homeScreen">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="13" fill="#146B57"/><path d="M17 10v28M31 10v28M10 17h28M10 31h28" stroke="#F6EEDC" stroke-width="2.4"/><rect x="18" y="18" width="12" height="12" fill="#F06B4F"/><path d="M22 24h4M24 22v4" stroke="#FFF8EA" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>聪明格</h1>
+          <p>KENKEN · 逻辑挑战</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="rulesBtn" aria-label="玩法说明">
+        <svg class="icon"><use href="#i-info"/></svg>
+      </button>
+    </header>
+
+    <nav class="mode-tabs" aria-label="玩法切换">
+      <button class="mode-tab active" data-mode="kenken">聪明格</button>
+      <button class="mode-tab" data-mode="24">24 点</button>
+      <button class="mode-tab" data-mode="sudoku">数独</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>每天动脑 5 分钟</div>
+        <h2>让数字<br><em>各就各位</em></h2>
+        <p>把数字加对位置，找出唯一答案。</p>
+        <button class="hero-cta" id="quickStart">
+          开始挑战
+          <span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-chip chip-plus">＋</div>
+        <div class="art-chip chip-times">＋</div>
+        <div class="art-board">
+          <div class="art-grid">
+            <div class="art-cell"></div><div class="art-cell filled">2</div><div class="art-cell"></div><div class="art-cell tagged"><i>5+</i></div>
+            <div class="art-cell"></div><div class="art-cell"></div><div class="art-cell filled coral">4</div><div class="art-cell"></div>
+            <div class="art-cell tagged"><i>6+</i></div><div class="art-cell"></div><div class="art-cell"></div><div class="art-cell filled">1</div>
+            <div class="art-cell filled">3</div><div class="art-cell"></div><div class="art-cell"></div><div class="art-cell"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-strip">
+      <div class="stat"><strong id="statCompleted">0</strong><span>累计通关</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat"><strong id="statStreak">0</strong><span>连续打卡</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat stat-wide"><strong id="statBest">--:--</strong><span>最佳无提示</span></div>
+    </div>
+
+    <section class="levels">
+      <div class="section-head">
+        <h2>选择难度</h2>
+        <span class="section-note">4 个阶层 · 循序进阶</span>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+    </section>
+
+    <section class="challenges">
+      <div class="section-head">
+        <h2>限时挑战</h2>
+        <span class="section-note">按尺寸选择</span>
+      </div>
+      <div class="challenge-grid">
+        <button class="challenge-card speed" id="speedCard">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span class="challenge-kicker">极速</span>
+          <strong>选尺寸</strong>
+          <small>4×4 / 5×5 / 6×6</small>
+        </button>
+        <button class="challenge-card exam" id="examCard">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+          <span class="challenge-kicker">考试</span>
+          <strong>选尺寸</strong>
+          <small>同尺寸三关 · 交卷评分</small>
+        </button>
+      </div>
+    </section>
+
+    <button class="daily-card" id="dailyCard">
+      <span class="daily-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+      <span class="daily-copy">
+        <span class="daily-kicker" id="dailyKicker">每日挑战 · 11月14日</span>
+        <strong id="dailyTitle">5×5 中等 · 8 分钟</strong>
+      </span>
+      <span class="daily-go" id="dailyGo">去挑战<svg class="icon"><use href="#i-chev"/></svg></span>
+    </button>
+
+    <footer class="home-foot">一次一题，慢慢变聪明 · 离线可玩</footer>
+  </main>
+
+  <main class="screen home home-24 hidden" id="home24Screen">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark brand-mark-24" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="13" fill="#146B57"/><rect x="10" y="10" width="12" height="12" rx="3" fill="#F6EEDC"/><rect x="26" y="10" width="12" height="12" rx="3" fill="#F6EEDC"/><rect x="10" y="26" width="12" height="12" rx="3" fill="#F6EEDC"/><rect x="26" y="26" width="12" height="12" rx="3" fill="#F06B4F"/><path d="M29 32h6M32 29v6" stroke="#FFF8EA" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>24 点</h1>
+          <p>MAKE 24 · 数字游戏</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="rules24Btn" aria-label="24 点玩法">
+        <svg class="icon"><use href="#i-info"/></svg>
+      </button>
+    </header>
+
+    <nav class="mode-tabs" aria-label="玩法切换">
+      <button class="mode-tab" data-mode="kenken">聪明格</button>
+      <button class="mode-tab active" data-mode="24">24 点</button>
+      <button class="mode-tab" data-mode="sudoku">数独</button>
+    </nav>
+
+    <section class="hero hero-24">
+      <div class="hero-glow hero-glow-24"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>四个数字 · 一个目标</div>
+        <h2>凑出<br><em>二十四</em></h2>
+        <p>加减乘除，每个数字各用一次。</p>
+        <button class="hero-cta" id="start24Btn">
+          开始一局
+          <span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+      <div class="hero-art24" aria-hidden="true">
+        <div class="art24-tile t1">3</div>
+        <div class="art24-tile t2">3</div>
+        <div class="art24-tile t3">8</div>
+        <div class="art24-tile t4">8</div>
+        <div class="art24-op op1">×</div>
+        <div class="art24-op op2">÷</div>
+      </div>
+    </section>
+
+    <div class="stat-strip">
+      <div class="stat"><strong id="stat24Completed">0</strong><span>累计通关</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat"><strong id="stat24Best">--:--</strong><span>最快纪录</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat stat-wide"><strong id="stat24Count">180</strong><span>离线题目</span></div>
+    </div>
+
+    <section class="levels">
+      <div class="section-head">
+        <h2>选择难度</h2>
+        <span class="section-note">3 个阶层 · 每题都有解</span>
+      </div>
+      <div class="level-list" id="levelGrid24"></div>
+    </section>
+
+    <section class="challenges">
+      <div class="section-head">
+        <h2>限时挑战</h2>
+        <span class="section-note">24 点计时模式</span>
+      </div>
+      <div class="challenge-grid">
+        <button class="challenge-card speed" id="speed24Card">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span class="challenge-kicker">极速</span>
+          <strong>2 分钟</strong>
+          <small>一题 · 选择数字范围</small>
+        </button>
+        <button class="challenge-card exam" id="exam24Card">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+          <span class="challenge-kicker">考试</span>
+          <strong>10 分钟</strong>
+          <small>连续 3 题 · 交卷评分</small>
+        </button>
+      </div>
+    </section>
+
+    <div class="tip-card">
+      <span class="tip-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <div><b>小窍门</b><span>先想 3×8、4×6、12×2，也别忘了用除法凑分数。</span></div>
+    </div>
+
+    <footer class="home-foot">四个数字，一次运算的乐趣 · 离线可玩</footer>
+  </main>
+
+  <main class="screen home home-sudoku hidden" id="homeSudokuScreen">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="13" fill="#4A3F76"/><path d="M17 10v28M31 10v28M10 17h28M10 31h28" stroke="#F6EEDC" stroke-width="2.2"/><rect x="18" y="18" width="12" height="12" fill="#F5C05B"/><text x="24" y="27" text-anchor="middle" fill="#4A3F76" font-size="9" font-weight="900">6</text></svg>
+        </div>
+        <div class="brand-copy">
+          <h1>6×6 数独</h1>
+          <p>SUDOKU · 数字逻辑</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="rulesSudokuBtn" aria-label="数独玩法">
+        <svg class="icon"><use href="#i-info"/></svg>
+      </button>
+    </header>
+
+    <nav class="mode-tabs" aria-label="玩法切换">
+      <button class="mode-tab" data-mode="kenken">聪明格</button>
+      <button class="mode-tab" data-mode="24">24 点</button>
+      <button class="mode-tab active" data-mode="sudoku">数独</button>
+    </nav>
+
+    <section class="hero hero-sudoku">
+      <div class="hero-glow hero-glow-sudoku"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>每行 · 每列 · 每宫</div>
+        <h2>六宫格<br><em>不重复</em></h2>
+        <p>填入 1～6，每行、每列和 2×3 宫都不能重复。</p>
+        <button class="hero-cta" id="startSudokuBtn">开始极速
+          <span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+      <div class="hero-art-sudoku" aria-hidden="true">
+        <div class="sart-grid">
+          <div class="sart c">1</div><div class="sart"></div><div class="sart c">4</div><div class="sart"></div><div class="sart c">2</div><div class="sart"></div>
+          <div class="sart"></div><div class="sart c">3</div><div class="sart"></div><div class="sart c">6</div><div class="sart"></div><div class="sart c">5</div>
+          <div class="sart c">2</div><div class="sart"></div><div class="sart c">5</div><div class="sart"></div><div class="sart c">1</div><div class="sart"></div>
+          <div class="sart"></div><div class="sart c">4</div><div class="sart"></div><div class="sart c">3</div><div class="sart"></div><div class="sart c">6</div>
+          <div class="sart c">3</div><div class="sart"></div><div class="sart c">6</div><div class="sart"></div><div class="sart c">5</div><div class="sart"></div>
+          <div class="sart"></div><div class="sart c">5</div><div class="sart"></div><div class="sart c">2</div><div class="sart"></div><div class="sart c">4</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-strip">
+      <div class="stat"><strong id="statSudokuDone">0</strong><span>累计通关</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat"><strong id="statSudokuBest">--:--</strong><span>极速最佳</span></div>
+      <span class="stat-divider"></span>
+      <div class="stat stat-wide"><strong id="statSudokuExam">--</strong><span>考试最高</span></div>
+    </div>
+
+    <section class="challenges">
+      <div class="section-head">
+        <h2>选择玩法</h2>
+        <span class="section-note">6×6 · 12–14 个提示</span>
+      </div>
+      <div class="challenge-grid">
+        <button class="challenge-card speed" id="sudokuSpeedCard">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span class="challenge-kicker">极速</span>
+          <strong>4 分钟</strong>
+          <small>一题 · 最佳 <b id="sudokuSpeedBest">--:--</b></small>
+        </button>
+        <button class="challenge-card exam" id="sudokuExamCard">
+          <span class="challenge-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+          <span class="challenge-kicker">考试</span>
+          <strong>10 分钟</strong>
+          <small>连续 3 题 · 交卷评分</small>
+        </button>
+      </div>
+    </section>
+
+    <div class="tip-card">
+      <span class="tip-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+      <div><b>数独规则</b><span>每行、每列、每个 2×3 宫都填入 1～6，不能重复。</span></div>
+    </div>
+
+    <footer class="home-foot">六宫数独 · 离线可玩</footer>
+  </main>
+
+  <main class="screen game hidden" id="gameScreen">
+    <header class="game-header">
+      <button class="icon-btn round" id="backBtn" aria-label="返回首页">
+        <svg class="icon"><use href="#i-back"/></svg>
+      </button>
+      <div class="game-level" id="gameLevel"><span class="dot"></span><b>简单</b><small>4×4</small></div>
+      <button class="icon-btn round" id="soundBtn" aria-label="关闭音效">
+        <svg class="icon"><use href="#i-sound"/></svg>
+      </button>
+    </header>
+
+    <section class="timer-card" id="timerCard">
+      <div class="timer-main">
+        <div class="timer-text">
+          <div class="timer-label" id="timerLabel">剩余时间</div>
+          <div class="timer-value" id="timerValue">05:00</div>
+        </div>
+        <button class="pause-btn" id="pauseBtn" aria-label="暂停">
+          <svg class="icon"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+      <div class="timer-track"><i id="timerBar"></i></div>
+    </section>
+
+    <div class="board-stage">
+      <div class="board" id="board" aria-label="聪明格棋盘"></div>
+      <div class="board-banner hidden" id="boardBanner"></div>
+    </div>
+
+    <section class="pad" id="pad" aria-label="数字键盘"></section>
+
+    <section class="game-tools" id="gameTools">
+      <button class="tool-btn" id="hintBtn"><svg class="icon"><use href="#i-hint"/></svg><span>提示</span><small>+30s</small></button>
+      <button class="tool-btn" id="answerBtn"><svg class="icon"><use href="#i-eye"/></svg><span>看答案</span></button>
+      <button class="tool-btn" id="restartBtn"><svg class="icon"><use href="#i-restart"/></svg><span>重开</span></button>
+      <button class="tool-btn exam-submit hidden" id="examSubmitBtn"><svg class="icon"><use href="#i-check"/></svg><span>提交本题</span></button>
+    </section>
+  </main>
+
+  <main class="screen game game-24 hidden" id="game24Screen">
+    <header class="game-header">
+      <button class="icon-btn round" id="back24Btn" aria-label="返回首页">
+        <svg class="icon"><use href="#i-back"/></svg>
+      </button>
+      <div class="game-level" id="game24Level"><span class="dot"></span><b>简单</b><small>24 点</small></div>
+      <button class="icon-btn round" id="sound24Btn" aria-label="关闭音效">
+        <svg class="icon"><use href="#i-sound"/></svg>
+      </button>
+    </header>
+
+    <section class="timer-card" id="timer24Card">
+      <div class="timer-main">
+        <div class="timer-text">
+          <div class="timer-label" id="timer24Label">剩余时间</div>
+          <div class="timer-value" id="timer24Value">02:00</div>
+        </div>
+        <button class="pause-btn" id="pause24Btn" aria-label="暂停">
+          <svg class="icon"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+      <div class="timer-track"><i id="timer24Bar"></i></div>
+    </section>
+
+    <div class="calc-stage">
+      <div class="calc-head"><span>当前步骤</span><span id="calcCount">4 个数字</span></div>
+      <div class="calc-body">
+        <div class="calc-trail" id="calcTrail">点一个数字开始</div>
+        <div class="tiles24" id="tiles24" aria-label="24 点数字牌"></div>
+        <div class="ops24" id="ops24" aria-label="运算符">
+          <button class="op24-btn" data-op="+" aria-label="加">＋</button>
+          <button class="op24-btn" data-op="−" aria-label="减">−</button>
+          <button class="op24-btn" data-op="×" aria-label="乘">×</button>
+          <button class="op24-btn" data-op="÷" aria-label="除">÷</button>
+        </div>
+        <div class="calc-tip" id="calcTip">点数字 → 运算符 → 另一个数字</div>
+      </div>
+    </div>
+
+    <section class="game-tools" id="game24Tools">
+      <button class="tool-btn" id="undo24Btn"><svg class="icon"><use href="#i-back"/></svg><span>撤销</span></button>
+      <button class="tool-btn" id="answer24Btn"><svg class="icon"><use href="#i-eye"/></svg><span>看答案</span></button>
+      <button class="tool-btn" id="restart24Btn"><svg class="icon"><use href="#i-restart"/></svg><span>重开</span></button>
+    </section>
+  </main>
+  <main class="screen game game-sudoku hidden" id="gameSudokuScreen">
+    <header class="game-header">
+      <button class="icon-btn round" id="backSudokuBtn" aria-label="返回首页">
+        <svg class="icon"><use href="#i-back"/></svg>
+      </button>
+      <div class="game-level" id="gameSudokuLevel"><span class="dot"></span><b>6×6 数独</b><small>极速</small></div>
+      <button class="icon-btn round" id="soundSudokuBtn" aria-label="关闭音效">
+        <svg class="icon"><use href="#i-sound"/></svg>
+      </button>
+    </header>
+
+    <section class="timer-card" id="timerSCard">
+      <div class="timer-main">
+        <div class="timer-text">
+          <div class="timer-label" id="timerSLabel">剩余时间</div>
+          <div class="timer-value" id="timerSValue">04:00</div>
+        </div>
+        <button class="pause-btn" id="pauseSBtn" aria-label="暂停"><svg class="icon"><use href="#i-pause"/></svg></button>
+      </div>
+      <div class="timer-track"><i id="timerSBar"></i></div>
+    </section>
+
+    <div class="sudoku-wrap">
+      <div class="sudoku-board" id="sudokuBoard" aria-label="6×6 数独棋盘"></div>
+      <div class="board-banner hidden" id="sudokuBanner"></div>
+    </div>
+
+    <section class="pad" id="padS" aria-label="数独数字键盘"></section>
+
+    <section class="game-tools" id="gameSudokuTools">
+      <button class="tool-btn" id="hintSBtn"><svg class="icon"><use href="#i-hint"/></svg><span>提示</span><small>+30s</small></button>
+      <button class="tool-btn" id="answerSBtn"><svg class="icon"><use href="#i-eye"/></svg><span>看答案</span></button>
+      <button class="tool-btn" id="restartSBtn"><svg class="icon"><use href="#i-restart"/></svg><span>重开</span></button>
+      <button class="tool-btn exam-submit hidden" id="examSubmitSBtn"><svg class="icon"><use href="#i-check"/></svg><span>提交本题</span></button>
+    </section>
+  </main>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="bank.js"></script>
+<script src="bank24.js"></script>
+<script src="bank_sudoku6.js"></script>
+<script src="sudoku.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
